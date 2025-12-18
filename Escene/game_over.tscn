@@ -1,0 +1,86 @@
+[gd_scene load_steps=8 format=3 uid="uid://cxfxwq0pr7h84"]
+
+[ext_resource type="Script" path="res://script/game_over.gd" id="1_35fw8"]
+[ext_resource type="FontFile" uid="uid://byd805lgcx5fn" path="res://assets/fonts/Orbitronio.ttf" id="1_lsxgc"]
+[ext_resource type="FontFile" uid="uid://dou22qd6xyd7m" path="res://assets/fonts/8-bit-hud.ttf" id="1_sgke6"]
+[ext_resource type="Texture2D" uid="uid://b4748qgls77hd" path="res://assets/background/fondo2.jpg" id="2_de0at"]
+[ext_resource type="AudioStream" uid="uid://be2uwvm38mgsa" path="res://assets/Sounds/8-bit-videogame-hit-.mp3" id="5_18bbr"]
+[ext_resource type="Texture2D" uid="uid://boru4nt6ppc74" path="res://assets/image/icons8-casa-48.png" id="5_tobgl"]
+[ext_resource type="Texture2D" uid="uid://bcwj2r6esqvik" path="res://assets/image/por usb logo.fw.png" id="7_3glu0"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_35fw8")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_de0at")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 440.0
+offset_right = 832.0
+offset_bottom = 556.0
+
+[node name="reclamar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_sgke6")
+theme_override_font_sizes/font_size = 30
+text = "Reclamar Cupon"
+
+[node name="reintentar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_sgke6")
+theme_override_font_sizes/font_size = 30
+text = "Reintentar"
+
+[node name="titulo" type="Label" parent="."]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 64.0
+offset_right = 898.0
+offset_bottom = 164.0
+theme_override_fonts/font = ExtResource("1_lsxgc")
+theme_override_font_sizes/font_size = 100
+text = "Game Over"
+
+[node name="highscore" type="Label" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 248.0
+offset_right = 962.0
+offset_bottom = 348.0
+theme_override_fonts/font = ExtResource("1_sgke6")
+theme_override_font_sizes/font_size = 30
+
+[node name="home" type="Button" parent="."]
+layout_mode = 2
+offset_left = 1056.0
+offset_top = 24.0
+offset_right = 1112.0
+offset_bottom = 80.0
+icon = ExtResource("5_tobgl")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_18bbr")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 824.0
+offset_top = 120.0
+offset_right = 1136.0
+offset_bottom = 288.0
+texture = ExtResource("7_3glu0")
+expand_mode = 1
+
+[connection signal="mouse_entered" from="VBoxContainer/reclamar" to="." method="_on_reclamar_mouse_entered"]
+[connection signal="pressed" from="VBoxContainer/reclamar" to="." method="_on_reclamar_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/reintentar" to="." method="_on_reintentar_mouse_entered"]
+[connection signal="pressed" from="VBoxContainer/reintentar" to="." method="_on_reintentar_pressed"]
+[connection signal="mouse_entered" from="home" to="." method="_on_home_mouse_entered"]
+[connection signal="pressed" from="home" to="." method="_on_home_pressed"]

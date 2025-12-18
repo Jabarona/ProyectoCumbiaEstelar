@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://84xh1aeepx14"]
+
+[ext_resource type="AudioStream" uid="uid://b6ieymgi0m0i3" path="res://assets/Sounds/portada.mp3" id="1_uavsk"]
+
+[node name="BackgroundAudio" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_uavsk")

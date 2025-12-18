@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://cnhefhq2f34qp"]
+
+[ext_resource type="Script" path="res://script/enemy.gd" id="1_osihx"]
+[ext_resource type="Texture2D" uid="uid://bw31vutagnrko" path="res://assets/image/enemyBlue1.png" id="2_vndxm"]
+[ext_resource type="AudioStream" uid="uid://cijftxfrg3vr" path="res://assets/Sounds/Explosion2.wav" id="3_xfrkk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_utfik"]
+size = Vector2(64, 64)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_osihx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(32.75, 31)
+scale = Vector2(0.672043, 0.785714)
+texture = ExtResource("2_vndxm")
+
+[node name="Area2D" type="Area2D" parent="." groups=["enemy", "tutorial"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_utfik")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_xfrkk")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

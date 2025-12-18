@@ -1,0 +1,99 @@
+[gd_scene load_steps=8 format=3 uid="uid://d0n8aq7dm26mo"]
+
+[ext_resource type="Script" path="res://script/formulario.gd" id="1_pchtc"]
+[ext_resource type="Texture2D" uid="uid://b4748qgls77hd" path="res://assets/background/fondo2.jpg" id="2_owjns"]
+[ext_resource type="FontFile" uid="uid://byd805lgcx5fn" path="res://assets/fonts/Orbitronio.ttf" id="3_d7sbm"]
+[ext_resource type="Texture2D" uid="uid://boru4nt6ppc74" path="res://assets/image/icons8-casa-48.png" id="4_10mgw"]
+[ext_resource type="FontFile" uid="uid://dou22qd6xyd7m" path="res://assets/fonts/8-bit-hud.ttf" id="5_nfwh6"]
+[ext_resource type="AudioStream" uid="uid://be2uwvm38mgsa" path="res://assets/Sounds/8-bit-videogame-hit-.mp3" id="6_81cop"]
+[ext_resource type="Texture2D" uid="uid://bcwj2r6esqvik" path="res://assets/image/por usb logo.fw.png" id="7_44w5k"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_pchtc")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_owjns")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 824.0
+offset_top = 120.0
+offset_right = 1136.0
+offset_bottom = 288.0
+texture = ExtResource("7_44w5k")
+expand_mode = 1
+
+[node name="titulo" type="Label" parent="."]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 64.0
+offset_right = 898.0
+offset_bottom = 164.0
+theme_override_fonts/font = ExtResource("3_d7sbm")
+theme_override_font_sizes/font_size = 100
+text = "Game Over"
+
+[node name="home" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1056.0
+offset_top = 24.0
+offset_right = 1112.0
+offset_bottom = 80.0
+icon = ExtResource("4_10mgw")
+
+[node name="descuento" type="Label" parent="."]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 248.0
+offset_right = 850.0
+offset_bottom = 328.0
+theme_override_colors/font_color = Color(0.00392157, 0.0392157, 0.192157, 1)
+theme_override_colors/font_shadow_color = Color(0.99558, 0.99558, 0.99558, 1)
+theme_override_fonts/font = ExtResource("5_nfwh6")
+theme_override_font_sizes/font_size = 50
+text = "PORUSB15"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 384.0
+offset_right = 896.0
+offset_bottom = 576.0
+alignment = 1
+
+[node name="name" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+placeholder_text = "Ingrese su nombre"
+
+[node name="email" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+placeholder_text = "Ingrese su mail"
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_nfwh6")
+theme_override_font_sizes/font_size = 30
+text = "enviar"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_81cop")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[connection signal="mouse_entered" from="home" to="." method="_on_home_mouse_entered"]
+[connection signal="pressed" from="home" to="." method="_on_home_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/name" to="." method="_on_name_mouse_entered"]
+[connection signal="mouse_entered" from="VBoxContainer/email" to="." method="_on_email_mouse_entered"]
+[connection signal="mouse_entered" from="VBoxContainer/Button" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="request_completed" from="HTTPRequest" to="." method="_on_http_request_request_completed"]

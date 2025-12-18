@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3 uid="uid://cvdc4n2m3ytm3"]
+
+[ext_resource type="Script" path="res://script/stage_1.gd" id="1_hop1p"]
+[ext_resource type="Texture2D" uid="uid://dt6e30km2wt4y" path="res://assets/background/AeroFighters2-Stage8-Tikal,Mexico.png" id="2_wnwcy"]
+[ext_resource type="FontFile" uid="uid://dou22qd6xyd7m" path="res://assets/fonts/8-bit-hud.ttf" id="2_xafj0"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_hop1p")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_top = -4024.0
+offset_right = 608.0
+offset_bottom = 934.0
+texture = ExtResource("2_wnwcy")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 384.0
+offset_bottom = 72.0
+color = Color(0.129412, 0.129412, 0.129412, 0.647059)
+
+[node name="hud" type="Node2D" parent="."]
+
+[node name="scored" type="Label" parent="hud"]
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 161.0
+offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("2_xafj0")
+text = "Puntaje:"
+
+[node name="points" type="Label" parent="hud"]
+offset_left = 176.0
+offset_top = 8.0
+offset_right = 321.0
+offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("2_xafj0")
+text = "0
+"
+
+[node name="damage" type="Label" parent="hud"]
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 161.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("2_xafj0")
+text = "Vida:
+"
+
+[node name="Dpoints" type="Label" parent="hud"]
+offset_left = 176.0
+offset_top = 40.0
+offset_right = 321.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("2_xafj0")
+text = "0
+"
+
+[node name="DifficultyTimer" type="Timer" parent="."]
+
+[node name="powerUpBullet" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="DifficultyTimer" to="." method="_on_difficulty_timer_timeout"]
+[connection signal="timeout" from="powerUpBullet" to="." method="_on_power_up_bullet_timeout"]
