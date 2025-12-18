@@ -1,6 +1,6 @@
 # 🚀🎵 Cumbia Estelar
 
-**Cumbia Estelar** es un videojuego de estilo *Shoot 'em up* con estética retro,  para la empresa de tecnología **Por-Usb**.
+**Cumbia Estelar** es un videojuego de estilo *Shoot 'em up* con estética retro, Fue desarrollado  para la empresa de tecnología **Por-Usb**.
 
 Este proyecto no es solo un juego: es una herramienta estratégica de **gamificación** diseñada para fidelizar clientes y potenciar las ventas online mediante una experiencia nostálgica y desafiante.
 
