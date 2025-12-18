@@ -1,48 +1,56 @@
 # 🚀🎵 Cumbia Estelar
 
-**Cumbia Estelar** es un videojuego tipo *Shoot 'em up* con estética retro desarrollado para la empresa **Por-Usb**. El proyecto combina gráficos pixel art de 16-bits, música cumbia y un sistema de gamificación diseñado para fidelizar clientes y aumentar las ventas mediante recompensas.
+**Cumbia Estelar** es un videojuego de estilo *Shoot 'em up* con estética retro,  para la empresa de tecnología **Por-Usb**.
+
+Este proyecto no es solo un juego: es una herramienta estratégica de **gamificación** diseñada para fidelizar clientes y potenciar las ventas online mediante una experiencia nostálgica y desafiante.
 
 ---
 
-## 📖 Descripción del Proyecto
+## 📖 Descripción Detallada del Proyecto
 
-El jugador pilota una nave espacial enfrentando oleadas de enemigos cuya dificultad aumenta progresivamente. El objetivo principal es sobrevivir el mayor tiempo posible para obtener **códigos de descuento** canjeables en la tienda de Por-Usb.
+El juego transporta a los usuarios a una batalla espacial con gráficos **Pixel Art de 16-bits** y una banda sonora original al ritmo de cumbia. Está diseñado para sesiones rápidas e intensas (aprox. 3 minutos) donde la habilidad del jugador se traduce directamente en beneficios reales.
 
-### Características Clave
-* **Mecánica Retro:** Estilo *Shoot 'em up* con dificultad progresiva que aumenta cada 30 segundos.
-* **Sistema de Recompensas:** Generación de cupones de descuento (del 5% al 15%) válidos por 72 horas.
-* **Tecnología Web:** Ejecutable directamente desde navegadores compatibles con Chromium (Escritorio y Móvil).
-* **Estética:** Gráficos y música estilo retro 16-bits con temática de cumbia.
+### 🎮 Experiencia de Juego
+* **Selección de Naves:** El jugador puede elegir entre diferentes naves antes de iniciar, cada una con su estilo visual.
+* **Dificultad Progresiva:** El juego consta de un nivel infinito donde la dificultad aumenta automáticamente cada 30 segundos, incrementando la cantidad y agresividad de los enemigos.
+* **Tutorial Interactivo:** Incluye un nivel introductorio para enseñar las mecánicas de movimiento y disparo antes de la acción real.
+* **Atmósfera Retro:** Todo el arte y los efectos de sonido fueron diseñados para evocar la época dorada de los videojuegos de los 90s.
+
+### 🏆 Sistema de Recompensas y Negocio
+El núcleo del proyecto es su integración con el modelo de negocio de Por-Usb:
+* **Conversión de Puntos a Descuentos:** Al finalizar la partida (Game Over), el sistema calcula un **código de descuento único** basado en el tiempo de supervivencia y el puntaje obtenido.
+* **Incentivos Dinámicos:** Los descuentos varían entre un **5% y un 15%**, motivando al jugador a mejorar su habilidad para obtener mejores precios.
+* **Validación de Seguridad:** Los códigos generados tienen una validez de 72 horas y el sistema valida que solo se pueda usar un cupón por transacción para evitar abusos.
 
 ---
 
 ## 🛠️ Arquitectura Técnica
 
-El sistema utiliza una **Arquitectura Modular** separando la lógica del juego, la API y los datos.
+El sistema utiliza una **Arquitectura Modular** robusta que separa el cliente (juego) de la lógica de negocio (API), garantizando seguridad y escalabilidad.
 
 ### Stack Tecnológico
 | Área | Tecnología | Descripción |
 | :--- | :--- | :--- |
-| **Frontend** | **Godot Engine** | Lógica de juego (GDScript), escenas y UI. |
-| **Backend** | **Python (Flask)** | API RESTful para gestión de sesiones y comunicación. |
-| **Base de Datos** | **MySQL** | Almacenamiento de usuarios, puntuaciones y cupones. |
-| **Infraestructura** | **Servidores Locales** | Alojamiento en servidores propios de Por-Usb. |
+| **Frontend** | **Godot Engine 4.x** | Motor de juego, lógica en GDScript, sistema de partículas y UI. |
+| **Backend** | **Python (Flask)** | API RESTful que gestiona la lógica de negocio, sesiones y generación de cupones. |
+| **Base de Datos** | **MySQL** | Base de datos relacional para registrar usuarios, historiales de partidas y códigos emitidos. |
+| **Seguridad** | **Token Bearer & SSL** | Protección de endpoints y cifrado de datos sensibles de usuarios. |
 
 ---
 
 ## 📂 Estructura del Proyecto
 
-La estructura de carpetas sigue un diseño modular para facilitar el mantenimiento:
+El código fuente está organizado modularmente para facilitar el mantenimiento y la escalabilidad:
 
 ```text
 CumbiaEstelar/
 ├── res/
-│   ├── assets/        # Recursos (Imágenes, Fuentes, Sonidos)
-│   ├── Escene/        # Escenas del juego (.tscn)
-│   ├── script/        # Lógica y scripts (.gd)
+│   ├── assets/        # Recursos (Sprites, Música 16-bit, Fuentes)
+│   ├── Escene/        # Escenas: Menú, Selección de Nave, Nivel 1, Tutorial
+│   ├── script/        # Lógica GDScript (Movimiento, Enemigos, Power-ups)
 │   └── icon.svg
-├── backend/           # API en Python (Flask)
-└── docs/              # Documentación técnica
+├── backend/           # API Python (Flask) con endpoints de validación
+└── docs/              # Documentación de arquitectura y diseño
 
 🔌 Especificación de API
 El juego se comunica con el backend mediante una API RESTful utilizando JSON.
