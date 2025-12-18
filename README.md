@@ -1,6 +1,6 @@
 # 🚀🎵 Cumbia Estelar
 
-**Cumbia Estelar** es un videojuego tipo *Shoot 'em up* con estética retro desarrollado para la empresa **Por-Usb**. [cite_start]El proyecto combina gráficos pixel art de 16-bits, música cumbia y un sistema de gamificación diseñado para fidelizar clientes y aumentar las ventas mediante recompensas[cite: 182, 226, 303].
+**Cumbia Estelar** es un videojuego tipo *Shoot 'em up* con estética retro desarrollado para la empresa **Por-Usb**. El proyecto combina gráficos pixel art de 16-bits, música cumbia y un sistema de gamificación diseñado para fidelizar clientes y aumentar las ventas mediante recompensas.
 
 ---
 
@@ -9,30 +9,30 @@
 El jugador pilota una nave espacial enfrentando oleadas de enemigos cuya dificultad aumenta progresivamente. El objetivo principal es sobrevivir el mayor tiempo posible para obtener **códigos de descuento** canjeables en la tienda de Por-Usb.
 
 ### Características Clave
-* [cite_start]**Mecánica Retro:** Estilo *Shoot 'em up* con dificultad progresiva que aumenta cada 30 segundos[cite: 387].
-* [cite_start]**Sistema de Recompensas:** Generación de cupones de descuento (del 5% al 15%) válidos por 72 horas[cite: 246, 288].
-* [cite_start]**Tecnología Web:** Ejecutable directamente desde navegadores compatibles con Chromium (Escritorio y Móvil)[cite: 243].
-* [cite_start]**Estética:** Gráficos y música estilo retro 16-bits con temática de cumbia[cite: 234, 512].
+* **Mecánica Retro:** Estilo *Shoot 'em up* con dificultad progresiva que aumenta cada 30 segundos.
+* **Sistema de Recompensas:** Generación de cupones de descuento (del 5% al 15%) válidos por 72 horas.
+* **Tecnología Web:** Ejecutable directamente desde navegadores compatibles con Chromium (Escritorio y Móvil).
+* **Estética:** Gráficos y música estilo retro 16-bits con temática de cumbia.
 
 ---
 
 ## 🛠️ Arquitectura Técnica
 
-[cite_start]El sistema utiliza una **Arquitectura Modular** separando la lógica del juego, la API y los datos[cite: 29].
+El sistema utiliza una **Arquitectura Modular** separando la lógica del juego, la API y los datos.
 
 ### Stack Tecnológico
 | Área | Tecnología | Descripción |
 | :--- | :--- | :--- |
-| **Frontend** | **Godot Engine** | [cite_start]Lógica de juego (GDScript), escenas y UI[cite: 35]. |
-| **Backend** | **Python (Flask)** | [cite_start]API RESTful para gestión de sesiones y comunicación[cite: 35]. |
-| **Base de Datos** | **MySQL** | [cite_start]Almacenamiento de usuarios, puntuaciones y cupones[cite: 35]. |
-| **Infraestructura** | **Servidores Locales** | [cite_start]Alojamiento en servidores propios de Por-Usb[cite: 10]. |
+| **Frontend** | **Godot Engine** | Lógica de juego (GDScript), escenas y UI. |
+| **Backend** | **Python (Flask)** | API RESTful para gestión de sesiones y comunicación. |
+| **Base de Datos** | **MySQL** | Almacenamiento de usuarios, puntuaciones y cupones. |
+| **Infraestructura** | **Servidores Locales** | Alojamiento en servidores propios de Por-Usb. |
 
 ---
 
 ## 📂 Estructura del Proyecto
 
-[cite_start]La estructura de carpetas sigue un diseño modular para facilitar el mantenimiento[cite: 74, 75]:
+La estructura de carpetas sigue un diseño modular para facilitar el mantenimiento:
 
 ```text
 CumbiaEstelar/
